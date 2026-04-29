@@ -1,0 +1,9 @@
+bind = "0.0.0.0:5000"
+workers = 3
+worker_class = "sync"
+timeout = 300
+accesslog = "-"
+errorlog = "-"
+loglevel = "info"
+daemon = True
+pidfile = "/home/std/cultcode/gunicorn.pid"
