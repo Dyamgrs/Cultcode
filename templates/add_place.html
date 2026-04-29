@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Place</title>
+</head>
+<body>
+    <h1>Add a New Place</h1>
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('add_place') }}">
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" name="name" id="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="locations">Локация</label>
+            <select class="form-select" name="locations" id="locations" required>
+                {% for location in locations %}
+                <option value="{{ location.id }}">{{ location.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <textarea name="description" id="description" required></textarea>
+        </div>
+        <div>
+            <label for="work_hours">Work Hours:</label>
+            <input type="text" name="work_hours" id="work_hours" required>
+        </div>
+        <div>
+            <label for="address">Address:</label>
+            <input type="text" name="address" id="address" required>
+        </div>
+        <div>
+            <label for="website">Website:</label>
+            <input type="url" name="website" id="website">
+        </div>
+        <div>
+            <label for="price">Price:</label>
+            <input type="text" name="price" id="price" required>
+        </div>
+        <div class="photos">
+            <label for="photos">Images:</label>
+            <input type="file" name="photos" accept="image/*" multiple required>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

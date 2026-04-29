@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container-sm" style="max-width: 850px; margin-top: 50px; margin-bottom: 70px;">
+    <div class="card bg-dark text-white border-purple shadow-lg mb-5">
+        <div class="result">
+            <h1 class="display-4 fw-bold mb-3" style="color: #fae0ff;">Результат теста</h1>
+            <h2 class="text-muted mb-4">{{ title }}</h2>
+            
+            <div class="result-circle mx-auto mb-4">
+                <span class="display-2 fw-bold">{{ score }}</span>
+                <span class="fs-4">/ {{ total }}</span>
+            </div>
+            
+            <p class="lead mb-4">
+                Ваш результат: <strong>{{ percent }}%</strong>. 
+                {% if percent >= 80 %}
+                    Вы настоящий эксперт в культуре! 🎭
+                {% elif percent >= 50 %}
+                    Хороший результат, но есть куда расти! 📚
+                {% else %}
+                    Повод заглянуть в наши карточки и узнать больше! 🧐
+                {% endif %}
+            </p>
+
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('show_test', test_id=request.view_args.get('test_id', 'theaters')) }}" class="btn btn-primary rounded-pill px-4">Повторить</a>
+                <a href="{{ url_for('tests') }}" class="btn btn-outline-light rounded-pill px-4">Все тесты</a>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-4 text-center" style="color: #fae0ff;">Разбор ответов</h3>
+    <div class="explanation-list">
+        {% for item in explanations %}
+        <div class="card mb-3 {% if item.correct %}border-success{% else %}border-danger{% endif %} bg-dark text-white shadow-sm">
+            <div class="card-body">
+                <h6 class="card-subtitle mb-2 opacity-75">Вопрос {{ loop.index }}</h6>
+                <p class="card-text fw-bold">{{ item.question }}</p>
+                <hr class="opacity-25">
+                <div class="row">
+                    <div class="col-md-6">
+                        <span class="text-muted small d-block">Ваш ответ:</span>
+                        <span class="{% if item.correct %}text-success{% else %}text-danger{% endif %}">
+                            {{ item.your_answer }}
+                            {% if item.correct %} ✓ {% else %} ✗ {% endif %}
+                        </span>
+                    </div>
+                    {% if not item.correct %}
+                    <div class="col-md-6">
+                        <span class="text-muted small d-block">Правильный ответ:</span>
+                        <span class="text-success">{{ item.correct_answer }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<style>
+    .border-purple {
+        border: 2px solid #7d52b5 !important;
+    }
+
+    .result-circle {
+        width: 180px;
+        height: 180px;
+        border: 8px solid #7d52b5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(125, 82, 181, 0.1);
+        box-shadow: 0 0 20px rgba(125, 82, 181, 0.3);
+    }
+
+    .border-success {
+        border-left: 5px solid #198754 !important;
+    }
+
+    .border-danger {
+        border-left: 5px solid #dc3545 !important;
+    }
+
+    .btn-primary {
+        background-color: #7d52b5;
+        border-color: #7d52b5;
+    }
+
+    .btn-primary:hover {
+        background-color: #9164c9;
+        border-color: #9164c9;
+    }
+
+    .explanation-list .card {
+        transition: transform 0.2s ease;
+    }
+
+    .explanation-list .card:hover {
+        transform: scale(1.01);
+    }
+
+</style>
+{% endblock %}

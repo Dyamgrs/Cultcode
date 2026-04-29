@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Культурный код</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="icon" href="{{ url_for('static', filename='images/main/icon2.png') }}">
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+		<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+		<link rel="stylesheet" href="{{ url_for('static', filename='adaptive.css') }}">
+			<!-- Varioqub experiments -->
+		<script type="text/javascript">
+			(function(e, x, pe, r, i, me, nt){
+			e[i]=e[i]||function(){(e[i].a=e[i].a||[]).push(arguments)},
+			me=x.createElement(pe),me.async=1,me.src=r,nt=x.getElementsByTagName(pe)[0],me.addEventListener('error',function(){function cb(t){t=t[t.length-1],'function'==typeof t&&t({flags:{}})};Array.isArray(e[i].a)&&e[i].a.forEach(cb);e[i]=function(){cb(arguments)}}),nt.parentNode.insertBefore(me,nt)})
+			(window, document, 'script', 'https://abt.s3.yandex.net/expjs/latest/exp.js', 'ymab');
+			ymab('metrika.106739992', 'init'/*, {clientFeatures}, {callback}*/);
+		</script>
+		
+		<!-- Yandex.Metrika counter -->
+		<script type="text/javascript">
+			(function(m,e,t,r,i,k,a){
+				m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+				m[i].l=1*new Date();
+				for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+				k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+			})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106739992', 'ym');
+
+			ym(106739992, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+		</script>
+		<noscript><div><img src="https://mc.yandex.ru/watch/106739992" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+		<!-- /Yandex.Metrika counter -->
+	</head>
+
+	<body class="d-flex flex-column min-vh-100">
+		
+		<header>
+			<div class="btn">
+				<div class="logo-container">
+					<div class="logo-tooltip">
+    					<a href="https://mospolytech.ru/" target="_blank">
+        					<img src="{{ url_for('static', filename='images/main/logo_160.png') }}" alt="Logo 1" class="header-logo">
+    					</a>
+    					<span class="tooltip-text">СМЕЛЕЕ МЫСЛИ!</span>
+					</div>
+    				<img src="{{ url_for('static', filename='images/main/logo.png') }}" alt="Logo 2" class="header-logo">
+				</div>
+				<div class="btn-box"><h1 class="btn-main"><a href="{{ url_for('index') }}" class="btn-a">КУЛЬТУРНЫЙ КОД</a></h1></div>
+				<nav>
+					<a href="{{ url_for('posts') }}" class="btn-head">афиша</a>
+					<a href="{{ url_for('map') }}" class="btn-head">карта</a>
+					<a href="{{ url_for('locations') }}" class="btn-head">локации</a>
+					<a href="{{ url_for('tests') }}" class="btn-head">тесты</a>
+				</nav>	
+			</div>
+		</header>
+		<div class="main-container">
+        	<main class="flex-grow-1">
+            	{% block content %}
+            	{% endblock %}
+        	</main>
+    	</div>
+		
+		<footer class="footer">
+			<div class="footer-content">
+        		<div class="footer-text">
+            		<div class="main-title" style="color: #fff;">Культурный код Московского Политеха</div>
+            		<button class="participants-link" onclick="openModal()">Участники</button>
+        		</div>
+    		</div>
+
+    		<!-- Модальное окно -->
+    		<div id="modal" class="modal">
+        		<div class="modal-content">
+            		<div class="modal-header">
+                		<h3>Участники проекта</h3>
+                		<span class="close" onclick="closeModal()">×</span>
+            		</div>
+            		<div class="modal-body">
+                		<p><b>В разработке проекта принимали участие:</b></p>
+                		<p><b>Год 2025-2026:</b> Заика К., Ларина В., Моисеева С., Омонов Э., Савинова Э., Терентьев В., Файзуллина Л., Федосова Е., Ямгурсина Д.</p>
+						<p><b>Также хотелось бы поблагодарить участников предыдущих годов:</b></p>
+						<p><b>Год 2023-2024:</b> Анисимова П., Бойцова С., Вавилова Д., Довгилович С., Захарова Д., Капитонова К., Кожаева А., Литвинова Д., Лобова А., Нещадова В., Провалинский Д., Рубанов Г., Савинова А., Савченко М., Сержантов Е., Степанова В., Стрельцова В., Титенко М., Файзуллина Л., Шамрина В.</p>
+						<p><b>Год 2024-2025:</b> Винокурова К., Глушков А., Дибров К., Кожаева А., Козина А., Литвинова Д., Медведева Е., Рыженкова Е., Сапожникова С., Сержантов Е., Трифонова Д., Файзуллина Л., Федосова Е.</p>
+						
+					</div>
+        		</div>
+    		</div>
+		</footer>
+	
+		
+		<!-- <div class="telegram">
+			<a href="https://t.me/culturnyicode">
+				<svg width="137" height="137" viewBox="0 0 137 137" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="68.5" cy="68.5" r="68.5" fill="white"/>
+					<path d="M68.5 5C33.4193 5 5 33.4234 5 68.5C5 103.577 33.4234 132 68.5 132C103.581 132 132 103.577 132 68.5C132 33.4234 103.577 5 68.5 5ZM99.6887 48.5036L89.2665 97.6158C88.4964 101.098 86.4234 101.942 83.5311 100.303L67.6561 88.6029L59.9992 95.9771C59.1553 96.821 58.4383 97.5379 56.7996 97.5379L57.9262 81.3803L87.3452 54.8004C88.6275 53.6738 87.0625 53.0347 85.3705 54.1613L49.0116 77.05L33.3415 72.1584C29.9371 71.0851 29.8592 68.754 34.0584 67.1153L95.2806 43.5056C98.1238 42.4814 100.606 44.1979 99.6846 48.4995L99.6887 48.5036Z" fill="#4E6D2B"/>
+				</svg>
+			</a>		
+		</div> -->
+
+		<!-- <div class="social-sidebar">
+			<a href="https://vk.com/club236404034" class="social-item vk" target="_blank">
+				<img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/VK_Compact_Logo_%282021-present%29.svg" alt="VK">
+			</a>
+			<a href="https://t.me/culturnyicode" class="social-item tg" target="_blank">
+				<svg width="40" height="40" viewBox="0 0 137 137" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<circle cx="68.5" cy="68.5" r="68.5" fill="white"/>
+					<path d="M99.6887 48.5036L89.2665 97.6158C88.4964 101.098 86.4234 101.942 83.5311 100.303L67.6561 88.6029L59.9992 95.9771C59.1553 96.821 58.4383 97.5379 56.7996 97.5379L57.9262 81.3803L87.3452 54.8004C88.6275 53.6738 87.0625 53.0347 85.3705 54.1613L49.0116 77.05L33.3415 72.1584C29.9371 71.0851 29.8592 68.754 34.0584 67.1153L95.2806 43.5056C98.1238 42.4814 100.606 44.1979 99.6846 48.4995L99.6887 48.5036Z" fill="#312c37"/>
+				</svg>
+			</a>
+		</div> -->
+
+		<div class="floating-buttons">
+			<button class="floating-btn chat-trigger" onclick="toggleChat()">
+				💬
+			</button>
+			
+			<a href="https://vk.com/club236404034" class="floating-btn vk-btn" target="_blank">
+				<img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/VK_Compact_Logo_%282021-present%29.svg" width="35" alt="VK">
+			</a>
+
+			<a href="https://t.me/culturnyicode" class="floating-btn tg-btn" target="_blank">
+				<svg width="40" height="40" viewBox="0 0 137 137" fill="none">
+					<circle cx="68.5" cy="68.5" r="68.5" fill="white"/>
+					<path d="M99.6887 48.5036L89.2665 97.6158C88.4964 101.098 86.4234 101.942 83.5311 100.303L67.6561 88.6029L59.9992 95.9771C59.1553 96.821 58.4383 97.5379 56.7996 97.5379L57.9262 81.3803L87.3452 54.8004C88.6275 53.6738 87.0625 53.0347 85.3705 54.1613L49.0116 77.05L33.3415 72.1584C29.9371 71.0851 29.8592 68.754 34.0584 67.1153L95.2806 43.5056C98.1238 42.4814 100.606 44.1979 99.6846 48.4995L99.6887 48.5036Z" fill="#312c37"/>
+				</svg>
+			</a>
+		</div>
+
+		<div class="chat-widget" id="chatWidget">
+			<div class="chat-widget-header">
+				<span class="fw-bold text-white">Культурный чат</span>
+				<button class="btn-close btn-close-white" onclick="toggleChat()"></button>
+			</div>
+			<div class="chat-widget-messages" id="widgetMessages">
+				<div class="text-center text-muted small mb-2">Добро пожаловать!</div>
+			</div>
+			<form class="chat-widget-input" id="widgetForm">
+				<input type="text" id="widgetInput" class="form-control form-control-sm bg-dark text-white border-secondary" placeholder="Сообщение...">
+				<button type="submit" class="btn btn-primary btn-sm">></button>
+			</form>
+		</div>
+
+		<script>
+		function toggleChat() {
+			const chat = document.getElementById('chatWidget');
+			chat.classList.toggle('active');
+		}
+
+		document.getElementById('widgetForm').addEventListener('submit', function(e) {
+			e.preventDefault();
+			const input = document.getElementById('widgetInput');
+			const msgBox = document.getElementById('widgetMessages');
+			
+			if (input.value.trim() !== "") {
+				const msg = document.createElement('div');
+				msg.style.cssText = "background: #7d52b5; color: white; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; align-self: flex-end; margin-left: 20%;";
+				msg.textContent = input.value;
+				msgBox.appendChild(msg);
+				input.value = "";
+				msgBox.scrollTop = msgBox.scrollHeight;
+				
+				// Маленький автоответ для "работы" чата
+				setTimeout(() => {
+					const reply = document.createElement('div');
+					reply.style.cssText = "background: #3d3744; color: white; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; align-self: flex-start; margin-right: 20%;";
+					reply.textContent = "Культурный Кот скоро вам ответит! 🐾";
+					msgBox.appendChild(reply);
+					msgBox.scrollTop = msgBox.scrollHeight;
+				}, 1000);
+			}
+		});
+		</script>
+
+
+		
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+		<!-- <script src="main.js"></script> -->
+		<script>
+		function openModal() {
+    		document.getElementById('modal').style.display = 'block';
+		}
+
+		function closeModal() {
+    		document.getElementById('modal').style.display = 'none';
+		}
+
+		window.onclick = function(event) {
+    		const modal = document.getElementById('modal');
+    		if (event.target == modal) {
+        		closeModal();
+    		}
+		}
+		</script>
+	</body>
+</html>

@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="container-sm" style="max-width: 1000px;">
+        <h1 class="h1-place-name" >{{ place.name }}</h1>
+        
+
+
+        <div id="imageCarousel" class="carousel slide" data-bs-ride="carousel" data-interval="3000">
+            <div class="carousel-inner">
+                {% if images %}
+                    {% for image in images %}
+                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                            <img src="{{ url_for('image', image_id=image.id) }}" alt="{{ image.file_name }}" class="img-thumbnail" style="height: 500px; object-fit: cover;">
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No images available.</p>
+                {% endif %}
+            </div>
+            <a class="carousel-control-prev" href="#imageCarousel" role="button" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#imageCarousel" role="button" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </a>
+
+            <article class="article-place" style="color: white;">
+                <div class="place-text info">
+                    <p><b class="strong-place"> {{ place.name }} </b> {{ place.description }} </p>
+                </div>
+                <div class="place-text time">
+                    <p class="strong-place">График работы:</p><p>{{ place.work_hours }} </p>
+                </div>
+
+                <div class="place-text address">
+                    <p class="strong-place">Адрес</p><p>{{ place.address }}</p>
+                </div>
+
+
+
+
+                
+            </article>
+
+            <a href="{{ place.website }}" class='btn-bottom'>Официальный сайт места</a>
+    
+        </div>
+      
+
+
+
+
+    <style>
+        
+
+        /* Убираем разрыв между изображениями */
+        .carousel-item {
+            transition: transform 0.5s ease; /* Плавный переход для изменения изображения */
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container my-3">
+    {% if not places %}
+    <div class="text-center py-5">
+        <h4>Тут пока пусто, но скоро появятся новые локации!</h4>
+    </div>
+    {% else %}
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        {% for place in places %}
+            <div class="col mb-3">
+                <a href="{{ url_for('show_place', place_id=place.id) }}" class="no-underline-link">
+                    <div class="card h-100 card-hover">
+                        <!-- Bootstrap carousel for images -->
+                        <div id="carousel-{{ place.id }}" class="carousel slide" data-bs-ride="carousel">
+                            <div class="carousel-inner">
+                                {% for image in place.images %}
+                                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                    <img src="{{ image.url }}" class="d-block w-100 img-fluid" alt="{{ place.name }}">
+                                </div>
+                                {% endfor %}
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ place.id }}" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ place.id }}" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+                        <!-- Card body -->
+                        <div class="card-body text-center no-underline-link">
+                            <h6 class="card-title no-underline-link">{{ place.name }}</h6>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
