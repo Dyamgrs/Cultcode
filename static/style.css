@@ -1,0 +1,1029 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    
+}
+
+
+/* Контейнер для основного контента (всё кроме хедера и футера) */
+.main-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+}
+
+/* Хедер и футер — на всю ширину экрана */
+header,
+footer.footer {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    background-color: #312c37;
+}
+
+/* Всё содержимое хедера снова по центру, как было */
+header .btn {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 20px;           /* отступы слева и справа на мобильных */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Убираем старое ограничение у body (если оно ещё есть) */
+body {
+    margin: 0;
+    background-color: #494949;
+}
+
+header {
+    padding: 20px 0;
+}
+
+footer {
+    padding: 40px 0;
+    margin-top: auto; /* прижимает футер вниз, если контента мало */
+}
+
+.btn {
+    width: 400px;
+}
+
+nav {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 4vw;
+    margin-bottom: 1vw;
+}
+
+.error {
+    margin-top: 10vh;
+    margin-bottom: 10vh;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    width: 70%;
+    font: 300 50px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (50 - 24) + 24px);
+}
+
+/* ===== MODERN TELEGRAM STYLES ===== */
+.telegram {
+    position: fixed;
+    bottom: 20px;
+    right: 25px;
+    z-index: 100;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: drop-shadow(0 4px 8px rgba(145, 100, 201, 0.3));
+}
+
+.telegram svg {
+    height: 75px;
+    transition: all 0.4s ease;
+}
+
+.telegram svg circle {
+    fill: #9164C9;
+    transition: all 0.3s ease;
+}
+
+.telegram svg path {
+    fill: #494949;
+    transition: all 0.3s ease;
+}
+
+.telegram:hover {
+    transform: translateY(-5px) scale(1.1);
+    filter: drop-shadow(0 8px 16px rgba(145, 100, 201, 0.5));
+}
+
+.telegram:hover svg circle {
+    fill: #7d52b5;
+}
+
+.telegram:active {
+    transform: translateY(-2px) scale(1.05);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    font-family: Gilroy;
+}
+
+.main-title {
+    font-size: 25px;
+    font-family: Gilroy;
+}
+
+.participants-link {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.participants-link:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.6);
+}
+
+/* Стили модального окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    font-size: 20px;
+}
+
+.modal-content {
+    background: #494949;
+    margin: 10% auto;
+    padding: 0;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 10px;
+    color:#fae0ff ;
+    font-family: Gilroy;
+}
+
+.modal-header {
+    background: #9164C9;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: Gilroy;
+}
+
+.modal-header h3 {
+    margin: 0;
+}
+
+.close {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 20px;
+    line-height: 1.5;
+}
+
+.btn-box {
+    width: 749px;
+    margin-top: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+
+.btn-main {
+    font: 300 50px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (50 - 40) + 40px);
+    color: #fff;
+    text-align: center;
+    margin-top: 0;
+    position: absolute;
+    background-color:#494949;
+    padding: 0 20px;
+}
+
+.btn-a {
+    text-decoration: none;
+    color: #fff;
+    transition: color 0.1s ease-in-out;
+}
+
+.btn-a:hover {
+    color: #fff;
+}
+
+/* ===== MODERN BUTTON STYLES ===== */
+.btn-head {
+    width: 90%;
+    max-width: 200px;
+    min-height: 45px;
+    margin: 8px auto;
+    box-sizing: border-box;
+    text-align: center;
+    color: #fff;
+    text-decoration: none;
+    background: #9164C9;
+    border-radius: 12px;
+    font: 500 20px/1.2 Gilroy;
+    position: relative;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid #9164C9;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 12px rgba(145, 100, 201, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.5px;
+}
+
+
+.btn-head:hover {
+    color: #fff;
+    background: #7d52b5;
+    border-color: #7d52b5;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 20px rgba(145, 100, 201, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-head:hover::before {
+    left: 100%;
+}
+
+.btn-head:active {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 
+        0 4px 12px rgba(145, 100, 201, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+
+
+/* Кнопки нижнего уровня */
+.btn-bottom {
+    font: 500 28px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (28 - 18) + 18px);
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2vw;
+    margin-bottom: 2vw;
+    padding: 15px 45px;
+    width: max-content;
+    color: #fff;
+    background-color: #9164C9;
+    border-radius: 15px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 2px solid #9164c9;
+    cursor: pointer;
+    box-shadow: 
+        0 6px 16px rgba(145, 100, 201, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.8px;
+}
+
+.btn-bottom::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-bottom:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-bottom:hover {
+    color: #fff;
+    background-color: #7d52b5;
+    border-color: #7d52b5;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 10px 25px rgba(145, 100, 201, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-bottom:active {
+    transform: translateY(-1px) scale(1);
+    box-shadow: 
+        0 6px 16px rgba(145, 100, 201, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/*map.html*/
+.main-map {
+    width: 83%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+/*index.html*/
+.accordion {
+    width: 83%;
+    margin: 0 auto;
+    margin-top: 1vw;
+    
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #9164C9 !important;
+    color: #fff !important;
+}
+
+.accordion-button:not(.collapsed)::after {
+    filter: brightness(0) invert(1); /* делает стрелку белой */
+}
+
+.accordion-button {
+    font: 300 30px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (30 - 20) + 20px);
+    background-color: #494949;
+}
+
+.toast-container {
+    z-index: 100;
+    position: fixed;
+    bottom: 2;
+    width: 100%;
+    margin: 0;
+}
+
+.toast {
+    left: 0;
+    width: 80%;
+    margin-left: 7.5%;
+}
+
+.toast-header {
+    color: #9164C9;
+    font: 300 24px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (24 - 14) + 14px);
+    background-color: #C4BAA1;
+}
+
+.toast-body {
+    font: 300 20px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (20 - 14) + 14px);
+    color: black;
+}
+
+/*location.html*/
+.builbing-href {
+    height: 50%;
+}
+
+.location-card {
+    text-align: center;
+    margin-top: 4vh;
+    margin-bottom: 4vh;
+    color: white;
+}
+
+/*bolshaya_s.himl avtas.html pryaniki.html*/
+.h1-location {
+    font: 300 60px Gilroy;
+    width: 1196px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 1vw;
+    margin-bottom: 4vw;
+    text-align: center;
+    
+}
+
+.card-img {
+    width: 345px;
+}
+
+.card {
+    margin-bottom: 84px;
+    width: 300px;
+    height: 400px;
+    overflow: hidden;
+    transition: all .1s ease;
+
+}
+
+.card:hover {
+    transform: scale(.95);
+}
+
+.carousel-item img {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card:hover::after {
+    display: block;
+}
+
+/*slider banner*/
+.slider-banner {
+    width: 60%;
+    margin: 0 auto;
+    position: relative;
+}
+
+.slider-banner .carousel-item {
+    max-height: 33vw;
+    background-color: #494949;
+}
+
+.slider-banner .carousel-item img {
+    width: 100%;
+    height: auto;
+    max-height: 600px; /* ограничение для десктопа */
+    object-fit: cover;
+}
+
+.carousel-inner {
+    object-fit: cover;
+}
+
+.slider-text {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    font: 300 40px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (40 - 20) + 20px);
+    z-index: 1;
+    color: white;
+    text-align: center;
+    background-color: #00000090;
+    padding: 2vw;
+}
+
+.accordion-body {
+    font: 300 24px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (24 - 14) + 14px);
+}
+
+.h1-place-name {
+    font: 300 50px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (50 - 24) + 24px);
+    margin-bottom: 3vw;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-place {
+    font: 300 30px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (26 - 16) + 16px);
+    margin-top: 4vw;
+}
+
+.place-text {
+    margin-bottom: 3vw;
+}
+
+.strong-place {
+    font: 900 30px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (26 - 16) + 16px);
+}
+
+.mape-place-frame {
+    margin: 4vw auto;
+}
+
+/*posts.html*/
+.posts {
+    width: 83%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: auto;
+    margin-top: 3vw;
+    background-color: #494949;
+}
+
+.posts-frame {
+    margin-bottom: 5.7vw;
+    width: 29%;
+    transition: all .1s ease;
+    position: relative;
+    margin-left: 6.5%;
+}
+
+.posts-cover {
+    width: 100%;
+    height: 400px; /* Задайте нужную высоту */
+    object-fit: cover; /* Обрезает изображение, сохраняя пропорции */
+    border-radius: 4px;
+}
+
+.posts-frame:hover {
+    transform: scale(.95);
+}
+
+.posts-frame:nth-of-type(3n+1) {
+    margin-left: 0;
+}
+
+/*postS*/
+.article-header {
+    width: 83%;
+    margin: auto;
+}
+
+.h1-post {
+    font: 900 40px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (40 - 26) + 26px);
+    text-align: center;
+    color: #9164C9;
+    margin-top: 2vW;
+    margin-bottom: 2vW;
+}
+
+.href-post {
+    color: #9164C9;
+}
+
+.h2-post {
+    font: 900 30px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (30 - 20) + 20px);
+}
+
+.info-post {
+    font: 300 30px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (26 - 16) + 16px);
+}
+
+.text-post {
+    font: 300 30px Gilroy;
+    font-size: calc( (100vw - 370px)/(1440 - 370) * (26 - 16) + 16px);
+    color: #fff;
+}
+
+.post-article {
+    margin-top: 4vW;
+    width: 83%;
+    margin: auto;
+}
+
+.color {
+    color: #9164C9;
+}
+
+/* ===== ADAPTIVE STYLES ===== */
+
+/*1100px*/
+@media only screen and (max-width: 1250px) {
+    .cards {
+        width: 774px;
+    }
+
+    .h1-location {
+        width: 774px;
+    }
+
+    .location-card svg {
+        width: 80%;
+        height: auto;
+    }
+}
+
+/*800px*/
+@media only screen and (max-width: 800px) {
+    .header {
+        justify-content: center;
+        margin: auto;
+    }
+
+    .btn-box {
+        width: 95%;
+        margin-top: 20px;
+    }
+
+    .btn-main {
+        font: 300 40px Gilroy;
+        color: black;
+        text-align: center;
+        margin-top: 0;
+        position: absolute;
+        background-color: #fff;
+        padding: 0 10px;
+    }
+
+    .nav {
+        width: 90%;
+        flex-direction: column;
+        margin-top: 3vw;
+        margin-bottom: 3vw;
+        justify-content: center;
+        margin-top: 0vw;
+        margin-bottom: 2vw;
+    }
+
+    .btn-head {
+        width: 95%;
+        margin: auto;
+        height: 8vw;
+        margin-bottom: 2vw;
+        font-size: calc( (100vw - 370px)/(800 - 370) * (20 - 14) + 14px);
+        border-radius: 10px;
+        min-height: 45px;
+    }
+
+    .btn-head:hover {
+        width: 95%;
+        height: 8vw;
+        margin-bottom: 2vw;
+        font-size: calc( (100vw - 370px)/(800 - 370) * (20 - 14) + 14px);
+        transform: translateY(-2px) scale(1.01);
+    }
+
+    .accordion {
+        width: 100%;
+        margin: 0;
+    }
+
+    .main-map {
+        width: 100%;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    .h1-location {
+        text-align: center;
+        font-size: calc( (100vw - 370px)/(800 - 370) * (48 - 26) + 26px);
+        width: 100%;
+    }
+
+    .btn-bottom {
+        width: 80%;
+        padding: 12px 35px;
+        border-radius: 12px;
+        font-size: calc( (100vw - 370px)/(800 - 370) * (22 - 16) + 16px);
+    }
+
+    .cards {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        max-width: 680px;
+    }
+
+    .card {
+        margin-bottom: 30px;
+    }
+
+    .slider-banner {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .slider-banner .carousel-item {
+        max-height: 50vw;
+    }
+
+    .article-place {
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+
+    .posts {
+        width: 83%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: auto;
+        justify-content: space-between;
+        margin-top: 5.7vw;
+    }
+
+    .posts-frame {
+        margin-bottom: 4vw;
+        width: 48%;
+        transition: all .1s ease;
+        position: relative;
+        margin-left: 0;
+    }
+
+    .telegram {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .telegram svg {
+        height: 65px;
+    }
+}
+
+/*390px*/
+@media only screen and (max-width: 500px) {
+    .posts {
+        width: 83%;
+        display: flex;
+        flex-direction: column;
+        margin-top: 5.7vw;
+        justify-content: center;
+    }
+
+    .posts-frame {
+        margin-bottom: 4vw;
+        width: 61%;
+        transition: all .1s ease;
+        position: relative;
+        margin: auto;
+        margin-bottom: 5vw;
+    }
+
+    .posts-frame:nth-of-type(3n+1) {
+        margin-left: auto;
+    }
+
+    .telegram svg {
+        height: 60px;
+    }
+
+    .telegram {
+        right: 10px;
+        bottom: 10px;
+    }
+}
+
+/* Эффект свечения для кнопок */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 
+            0 4px 12px rgba(145, 100, 201, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 
+            0 4px 20px rgba(145, 100, 201, 0.5),
+            0 0 20px rgba(145, 100, 201, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+}
+
+.btn-head:focus, .btn-bottom:focus {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* Стили для неактивных кнопок */
+.btn-head:disabled, .btn-bottom:disabled {
+    background: #cccccc;
+    border-color: #cccccc;
+    color: #666666;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    animation: none;
+}
+
+.btn-head:disabled:hover, .btn-bottom:disabled:hover {
+    background: #cccccc;
+    border-color: #cccccc;
+    color: #666666;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Базовые стили (десктоп ≥ 928px) */
+.logo-container {
+    position: absolute;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    z-index: 100;
+    transition: all 0.3s ease;
+
+}
+
+.header-logo {
+    width: 200px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.header-logo2 {
+    width: 80px;
+    height: 85px;
+    object-fit: contain;
+}
+
+.logo-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-text {
+    font-style: italic;
+    font-weight: bold;
+    visibility: hidden;
+    opacity: 0;
+    position: absolute;
+    top: 100%;          /* появляется под логотипом */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;   /* белый фон */
+    color: #ff0000;        /* чёрный текст */
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 18px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.logo-tooltip:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Улучшаем хедер: кнопки горизонтально по центру на больших экранах */
+header .btn {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0px 0px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* увеличенный отступ между заголовком и кнопками, чтобы не налегали */
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* красивое расстояние между кнопками */
+    flex-wrap: nowrap; /* строго в одну строку на больших экранах */
+    margin: 10 !important;
+
+}
+
+.btn-head {
+    min-width: 180px;
+    padding: 12px 30px;
+    font-size: 20px;
+    margin: 0 !important;
+    flex-shrink: 0; /* кнопки не сжимаются */
+}
+
+/* Заголовок "КУЛЬТУРНЫЙ КОД" — фон одного цвета с хэдером */
+.btn-main {
+    background-color: #312c37 !important; /* сливается с хэдером */
+    color: #fae0ff; /* текст остаётся видимым */
+    padding: 0 20px;
+}
+
+/* Отступ между хэдером и каруселью */
+.slider-banner {
+    margin-top: 40px !important; /* добавляем воздух */
+}
+
+/* Адаптив: на экранах ≤768px кнопки вертикально (как было) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .btn-head {
+        width: 80%;
+        max-width: 300px;
+    }
+    
+    header .btn {
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .slider-banner {
+        margin-top: 20px !important; /* меньше отступа на мобильных */
+    }
+}
+
+
+.border-purple {
+    border: 2px solid #7d52b5 !important;
+    transition: transform 0.3s ease;
+}
+.border-purple:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(125, 82, 181, 0.4);
+}
+
+/* Общий контейнер для кнопок в углу */
+.floating-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 9999;
+}
+
+/* Стиль для всех круглых кнопок */
+.floating-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Цвета как в оригинале (белый фон для ТГ) */
+.tg-btn { background-color: #7d52b5; }
+.vk-btn { background-color: #7d52b5; } /* Если ВК был на белом, оставляем так */
+.chat-trigger { background-color: #7d52b5; color: white; font-size: 24px; }
+
+/* Виджет чата (скрыт по умолчанию) */
+.chat-widget {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 350px;
+    height: 450px;
+    background: #252129;
+    border: 2px solid #7d52b5;
+    border-radius: 15px;
+    display: none; /* Скрыто */
+    flex-direction: column;
+    z-index: 10000;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.chat-widget.active { display: flex; }
+
+.chat-widget-header {
+    background: #312c37;
+    padding: 15px;
+    border-bottom: 1px solid #7d52b5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-widget-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    color: white;
+    font-size: 14px;
+}
+
+.chat-widget-input {
+    padding: 10px;
+    background: #312c37;
+    display: flex;
+    gap: 5px;
+}

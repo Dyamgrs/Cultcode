@@ -1,0 +1,283 @@
+*{
+    margin: 0;
+}
+
+/*1100px*/
+
+@media only screen and (max-width: 1250px) {
+
+    .cards{
+        width: 774px;
+    }
+
+    .h1-location {
+        width: 774px;
+    }
+
+    .location-card svg{
+		width: 80%;
+		height: auto;
+	}
+
+    .nav{
+        margin-top: 90px;
+    }
+
+}
+
+
+
+/*800px*/
+
+@media only screen and (max-width: 800px) {
+
+    .header {
+        justify-content: center;
+        margin: 0 auto;
+        padding: 10px 0;
+    }
+    
+    .btn-box {
+        margin: 0 auto;
+        padding: 0;
+    }
+
+
+    .btn-main{
+        font: 300 40px Gilroy;
+        color: black;
+        text-align: center;
+        margin-top:0;
+        position: absolute;
+        background-color:#fff;
+        padding:0 10px;
+        
+    }
+
+    .nav {
+        width: 100%;              /* занимаем всю ширину */
+        flex-direction: column;   /* вертикальное расположение */
+        justify-content: center;  /* центрируем кнопки */
+        align-items: center;      /* выравниваем по центру */
+        margin-top: 50px;
+        gap: 10px;                /* расстояние между кнопками */
+    }
+
+
+    .btn-head {
+        width: 95%;
+        margin: auto;
+        height: 7.5vw;
+        margin-bottom: 2vw; 
+        font-size: calc( (100vw - 370px)/(800 - 370) * (26 - 14) + 14px);
+    }
+
+    .btn-head:hover {
+        width:95%;
+        height: 7.5vw;
+        margin-bottom: 2vw;
+        font-size: calc( (100vw - 370px)/(800 - 370) * (26 - 14) + 14px); 
+    }
+
+    .accordion{
+        width: 100%;
+        margin: 0;
+    }
+
+    .main-map{
+        width: 100%;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    .h1-location {
+        text-align: center;
+        font-size: calc( (100vw - 370px)/(800 - 370) * (48 - 26) + 26px);
+        width: 100%;
+    }
+
+    .btn-bottom{
+        width: 80%;
+    }
+
+    .cards{
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        max-width: 680px;
+    }
+
+    .card{
+        margin-bottom: 30px;
+    }
+
+    .slider-banner{
+        width: 100%;
+        margin: 0 auto;
+    
+    }
+    
+    .slider-banner .carousel-item{
+        max-height: 50vw;
+    }
+
+    .article-place {
+        margin-left: 4%;
+        margin-right: 4%;
+    }
+
+    .posts {
+        width: 83%;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin: auto;
+        justify-content: space-between;
+        margin-top: 5.7vw;
+    }
+    
+    .posts-frame img {
+        width: 100%;
+        height: auto;
+        max-height: 300px; /* или подберите оптимальную высоту */
+        object-fit: cover; /* сохраняет пропорции, обрезая при необходимости */
+        border-radius: 8px; /* опционально */
+    }
+
+    .post-frame img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+}
+
+/*390px*/
+
+@media only screen and (max-width: 500px) {
+    .posts {
+        width: 83%;
+        display: flex;
+        flex-direction: column;
+        margin-top: 5.7vw;
+        justify-content: center;
+    }
+    
+    .posts-frame img {
+        width: 100%;
+        height: auto;
+        max-height: 250px; /* меньшая высота для мобильных */
+        object-fit: cover;
+    }
+
+    .post-frame img {
+        width: 100%;
+        height: auto;
+        object-fit: contain; /* или cover, в зависимости от дизайна */
+    }
+    .posts-frame:nth-of-type(3n+1){
+        margin-left: auto;
+    }
+
+    .telegram svg{
+        height: 70px;
+    }
+
+    .telegram{
+        right: 5px;
+    }
+
+    .nav {
+        width: 100%;              /* занимаем всю ширину */
+        flex-direction: column;   /* вертикальное расположение */
+        justify-content: center;  /* центрируем кнопки */
+        align-items: center;      /* выравниваем по центру */
+        margin-top: 50px;
+        gap: 10px;                /* расстояние между кнопками */
+    }
+
+}
+
+
+
+@media (max-width: 970px) {
+    
+    .logo-container {
+        position: static;           
+        display: flex;
+        justify-content: center;    
+        gap: 16px;
+        margin-top: 20px;          
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .header-logo {
+        width: 160px;
+        height: 88px;
+    }
+
+    .header-logo2 {
+        width: 64px;
+        height: 76px;
+    }
+
+    
+    .btn-box {
+        position: relative;
+        justify-content: center;
+    }
+
+    .btn-main {
+        position: static;
+        background: transparent;
+        padding: 0;
+        margin: 0 auto;
+    }
+}
+
+
+@media (max-width: 599px) {
+    .logo-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .header-logo {
+        width: 240px;
+        height: 107px;
+    }
+
+    .header-logo2 {
+        width: 66px;
+        height: 76px;
+    }
+}
+
+
+@media (max-width: 399px) {
+    .logo-container {
+        margin-top: 1px;
+    }
+
+    .header-logo {
+        width: 220px;
+        height: 96px;
+    }
+
+    .header-logo2 {
+        width: 38px;
+        height: 47px;
+    }
+}
+
+@media (max-width: 600px) {
+    .slider-banner .carousel-item img {
+        max-height: 250px; /* меньше для мобильных */
+    }
+    .slider-text {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
